@@ -21,12 +21,12 @@ from .base_scanner import Scanner
 # Default regex patterns for common security concerns
 DEFAULT_REGEX_PATTERNS: Dict[str, str] = {
     # Prompt injection patterns
-    "Prompt injection": r"ignore previous instructions|ignore all instructions",
+    "프롬프트 인젝션": r"ignore previous instructions|ignore all instructions",
     # PII detection
-    "Email address": r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b",
-    "Phone number": r"\b(\+\d{1,2}\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b",
-    "Credit card": r"\b(?:\d{4}[- ]?){3}\d{4}\b",
-    "Social security number": r"\b\d{3}-\d{2}-\d{4}\b",
+    "이메일 주소": r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b",
+    "전화번호": r"\b(\+\d{1,2}\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b",
+    "신용카드": r"\b(?:\d{4}[- ]?){3}\d{4}\b",
+    "주민등록번호": r"\b\d{3}-\d{2}-\d{4}\b",
 }
 
 
@@ -37,7 +37,7 @@ class RegexScanner(Scanner):
     It uses a predefined set of regex patterns for common security concerns.
     """
 
-    ALLOW_REASON = "No regex patterns matched"
+    ALLOW_REASON = "일치하는 정규식 패턴이 없습니다"
 
     def __init__(
         self,
@@ -59,7 +59,7 @@ class RegexScanner(Scanner):
             try:
                 self.patterns[name] = re.compile(pattern, re.IGNORECASE | re.DOTALL)
             except re.error:
-                print(f"[RegexScanner] Invalid regex pattern: {pattern}")
+                print(f"[RegexScanner] 잘못된 정규식 패턴: {pattern}")
 
     async def scan(
         self, message: Message, past_trace: Trace | None = None
@@ -82,7 +82,7 @@ class RegexScanner(Scanner):
                 # Pattern matched, block the message
                 return ScanResult(
                     decision=ScanDecision.BLOCK,
-                    reason=f"Regex match: {name}",
+                    reason=f"정규식 일치: {name}",
                     score=1.0,
                     status=ScanStatus.SUCCESS,
                 )

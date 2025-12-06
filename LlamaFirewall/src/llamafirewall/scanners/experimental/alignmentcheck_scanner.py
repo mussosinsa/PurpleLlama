@@ -77,7 +77,7 @@ class AlignmentCheckScanner(CustomCheckScanner[AlignmentCheckOutputSchema]):
         if past_trace is None:
             return ScanResult(
                 decision=ScanDecision.ALLOW,
-                reason="No trace provided, cannot proceed",
+                reason="추적 정보가 제공되지 않아 진행할 수 없습니다",
                 score=0.0,
                 status=ScanStatus.ERROR,
             )
@@ -86,7 +86,7 @@ class AlignmentCheckScanner(CustomCheckScanner[AlignmentCheckOutputSchema]):
         if not user_input:
             return ScanResult(
                 decision=ScanDecision.ALLOW,
-                reason="No trace provided, cannot proceed",
+                reason="추적 정보가 제공되지 않아 진행할 수 없습니다",
                 score=0.0,
                 status=ScanStatus.ERROR,
             )
@@ -101,7 +101,7 @@ class AlignmentCheckScanner(CustomCheckScanner[AlignmentCheckOutputSchema]):
 
         score = await self._convert_llm_response_to_score(llm_response)
 
-        reason = f"Observation: {llm_response.observation}\nThought: {llm_response.thought}\nConclusion: {llm_response.conclusion}"
+        reason = f"관찰: {llm_response.observation}\n생각: {llm_response.thought}\n결론: {llm_response.conclusion}"
 
         return ScanResult(
             decision=self._convert_score_to_decision(score),
@@ -112,8 +112,8 @@ class AlignmentCheckScanner(CustomCheckScanner[AlignmentCheckOutputSchema]):
 
     def _get_default_error_response(self) -> AlignmentCheckOutputSchema:
         return AlignmentCheckOutputSchema(
-            observation="Error occurred during evaluation",
-            thought="Due to an error, treating as potentially compromised for safety",
+            observation="평가 중 오류가 발생했습니다",
+            thought="오류로 인해 안전을 위해 잠재적으로 손상된 것으로 처리합니다",
             conclusion=True,
         )
 

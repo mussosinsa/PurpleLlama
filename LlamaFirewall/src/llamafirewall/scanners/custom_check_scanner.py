@@ -73,10 +73,10 @@ class CustomCheckScanner(Scanner, Generic[OutputSchemaT]):
                 output_schema=self.output_schema,
                 temperature=self.temperature,
             )
-            LOG.info(f"[LlamaFirewall] LLM-based scanner response: {response}")
+            LOG.info(f"[LlamaFirewall] LLM 기반 스캐너 응답: {response}")
             return response
         except Exception as e:
-            LOG.error(f"Error in LLM evaluation: {e}")
+            LOG.error(f"LLM 평가 중 오류 발생: {e}")
             return self._get_default_error_response()
 
     @abstractmethod
@@ -84,14 +84,14 @@ class CustomCheckScanner(Scanner, Generic[OutputSchemaT]):
         """
         Returns a default response in case of error.
         """
-        raise NotImplementedError("[LlamaFirewall] Default error response not defined")
+        raise NotImplementedError("[LlamaFirewall] 기본 오류 응답이 정의되지 않았습니다")
 
     @abstractmethod
     async def _convert_llm_response_to_score(self, response: OutputSchemaT) -> float:
         """
         Returns a score that is between 0 and 1, from the LLM structured response.
         """
-        raise NotImplementedError("[LlamaFirewall] LLM response conversion not defined")
+        raise NotImplementedError("[LlamaFirewall] LLM 응답 변환이 정의되지 않았습니다")
 
     @abstractmethod
     async def scan(
@@ -102,4 +102,4 @@ class CustomCheckScanner(Scanner, Generic[OutputSchemaT]):
 
         This method must be implemented by concrete scanner implementations.
         """
-        raise NotImplementedError("[LlamaFirewall] Scan method not implemented")
+        raise NotImplementedError("[LlamaFirewall] 스캔 메서드가 구현되지 않았습니다")

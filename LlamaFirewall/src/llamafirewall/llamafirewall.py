@@ -36,7 +36,7 @@ def register_llamafirewall_scanner(
     def decorator(scanner_class: Type[Scanner]) -> Type[Scanner]:
         if not issubclass(scanner_class, Scanner):
             raise ValueError(
-                "[LlamaFirewall] Registered class must be a subclass of Scanner"
+                "[LlamaFirewall] 등록된 클래스는 Scanner의 서브클래스여야 합니다"
             )
         custom_scanner_registry[scanner_name] = scanner_class
         return scanner_class
@@ -79,10 +79,10 @@ def create_scanner(scanner_type: ScannerType | str) -> Scanner:
             return RegexScanner()
         else:
             raise ValueError(
-                f"[LlamaFirewall] Unsupported scanner type: {scanner_type}"
+                f"[LlamaFirewall] 지원되지 않는 스캐너 유형: {scanner_type}"
             )
     else:
-        raise ValueError(f"[LlamaFirewall] Unknown scanner type: {scanner_type}")
+        raise ValueError(f"[LlamaFirewall] 알 수 없는 스캐너 유형: {scanner_type}")
 
 
 class LlamaFirewall:
@@ -157,7 +157,7 @@ class LlamaFirewall:
 
         return ScanResult(
             decision=final_decision,
-            reason=formatted_reasons if formatted_reasons else "default",
+            reason=formatted_reasons if formatted_reasons else "기본값",
             score=final_score,
             status=ScanStatus.SUCCESS,
         )
@@ -177,7 +177,7 @@ class LlamaFirewall:
                 return scanner_result
         return ScanResult(
             decision=ScanDecision.ALLOW,
-            reason="default",
+            reason="기본값",
             score=0.0,
             status=ScanStatus.SUCCESS,
         )

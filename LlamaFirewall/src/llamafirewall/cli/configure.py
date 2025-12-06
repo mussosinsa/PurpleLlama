@@ -38,15 +38,15 @@ def set_key_in_environment(key_name: str, key_value: str) -> bool:
 
         # Print the export command that can be copied and pasted
         print(
-            "\n⚠️  IMPORTANT: The key is set in this Python process but NOT in your shell."
+            "\n⚠️  중요: 키가 이 Python 프로세스에 설정되었지만 셸에는 설정되지 않았습니다."
         )
-        print("   To make it available in your shell, copy and paste this command:")
+        print("   셸에서 사용하려면 다음 명령어를 복사하여 붙여넣으세요:")
         print(f'\n   export {key_name}="{key_value}"')
-        print(f"\n   After running this command, verify with: echo ${{{key_name}}}")
+        print(f"\n   이 명령을 실행한 후 다음으로 확인하세요: echo ${{{key_name}}}")
 
         return True
     except Exception as e:
-        print(f"Error setting {key_name}: {e}")
+        print(f"{key_name} 설정 중 오류 발생: {e}")
         return False
 
 
@@ -94,11 +94,11 @@ def download_model(model_name: str = DEFAULT_MODEL_NAME) -> bool:
 
         # Check if the user is logged in to Hugging Face
         if not HfFolder.get_token():
-            print("You need to log in to Hugging Face to download the model.")
+            print("모델을 다운로드하려면 Hugging Face에 로그인해야 합니다.")
             login()
 
         # Download and save the model and tokenizer
-        print(f"Downloading model {model_name}...")
+        print(f"모델 다운로드 중: {model_name}...")
         model = AutoModelForSequenceClassification.from_pretrained(model_name)
         tokenizer = AutoTokenizer.from_pretrained(model_name)
 
@@ -106,10 +106,10 @@ def download_model(model_name: str = DEFAULT_MODEL_NAME) -> bool:
         model.save_pretrained(model_path)
         tokenizer.save_pretrained(model_path)
 
-        print(f"Model downloaded and saved to {model_path}")
+        print(f"모델이 다운로드되어 저장되었습니다: {model_path}")
         return True
     except Exception as e:
-        print(f"Error downloading model: {e}")
+        print(f"모델 다운로드 중 오류 발생: {e}")
         return False
 
 
@@ -146,72 +146,72 @@ def run_configure() -> None:
     This function checks for the availability of models and API keys,
     and helps the user set them up if they are not available.
     """
-    print("=== LlamaFirewall Configuration ===\n")
+    print("=== LlamaFirewall 설정 ===\n")
 
     # Check for model availability
-    print("Checking for model availability...")
+    print("모델 가용성 확인 중...")
     model_available = check_model_availability()
 
     if model_available:
-        print(f"✅ Model {DEFAULT_MODEL_NAME} is available locally.")
+        print(f"✅ 모델 {DEFAULT_MODEL_NAME}을(를) 로컬에서 사용할 수 있습니다.")
     else:
-        print(f"❌ Model {DEFAULT_MODEL_NAME} is not available locally.")
-        print("NOTE: The Prompt Guard Scanner requires this model to function.")
+        print(f"❌ 모델 {DEFAULT_MODEL_NAME}을(를) 로컬에서 사용할 수 없습니다.")
+        print("참고: Prompt Guard 스캐너가 작동하려면 이 모델이 필요합니다.")
         download = typer.confirm(
-            "Would you like to download it now? (You can skip if you don't plan to use Prompt Guard)",
+            "지금 다운로드하시겠습니까? (Prompt Guard를 사용하지 않으려면 건너뛸 수 있습니다)",
             default=True,
         )
 
         if download:
             success = download_model()
             if success:
-                print("✅ Model downloaded successfully.")
+                print("✅ 모델이 성공적으로 다운로드되었습니다.")
             else:
-                print("❌ Failed to download model.")
-                print("You can try again later by running 'llamafirewall configure'.")
+                print("❌ 모델 다운로드에 실패했습니다.")
+                print("나중에 'llamafirewall configure'를 실행하여 다시 시도할 수 있습니다.")
         else:
             print(
-                "Skipping model download. You can download it later by running 'llamafirewall configure'."
+                "모델 다운로드를 건너뜁니다. 나중에 'llamafirewall configure'를 실행하여 다운로드할 수 있습니다."
             )
 
     # Check for TOKENIZERS_PARALLELISM environment variable
-    print("\nChecking for TOKENIZERS_PARALLELISM environment variable...")
+    print("\nTOKENIZERS_PARALLELISM 환경 변수 확인 중...")
     tokenizers_parallelism_set = check_tokenizers_parallelism()
 
     if tokenizers_parallelism_set:
-        print("✅ TOKENIZERS_PARALLELISM is set to true in the environment.")
+        print("✅ TOKENIZERS_PARALLELISM이 환경에서 true로 설정되어 있습니다.")
     else:
-        print("❌ TOKENIZERS_PARALLELISM is not set to true in the environment.")
+        print("❌ TOKENIZERS_PARALLELISM이 환경에서 true로 설정되어 있지 않습니다.")
         print(
-            "NOTE: Setting this variable is preferred if you plan to use Prompt Guard in parallel."
+            "참고: Prompt Guard를 병렬로 사용할 계획이라면 이 변수를 설정하는 것이 좋습니다."
         )
-        print("      This is not mandatory but can improve tokenization performance.")
-        print("\nTo set the variable, run this command in your terminal:")
+        print("      필수는 아니지만 토큰화 성능을 향상시킬 수 있습니다.")
+        print("\n변수를 설정하려면 터미널에서 다음 명령을 실행하세요:")
         print('export TOKENIZERS_PARALLELISM="true"')
 
     # Check for Together API key
-    print("\nChecking for Together API key...")
+    print("\nTogether API 키 확인 중...")
     together_key_set = check_together_key()
 
     if together_key_set:
-        print("✅ Together API key is detected in the environment.")
+        print("✅ Together API 키가 환경에서 감지되었습니다.")
     else:
-        print("❌ Together API key is not set in the environment.")
-        print("NOTE: The Alignment Check Scanner requires this key to function.")
-        print("\nTo set the key, run this command in your terminal:")
+        print("❌ Together API 키가 환경에 설정되어 있지 않습니다.")
+        print("참고: Alignment Check 스캐너가 작동하려면 이 키가 필요합니다.")
+        print("\n키를 설정하려면 터미널에서 다음 명령을 실행하세요:")
         print('export TOGETHER_API_KEY="your_together_api_key_here"')
-        print("\nYou can get a Together API key from https://together.ai")
+        print("\nTogether API 키는 https://together.ai 에서 받을 수 있습니다")
 
-    print("\n=== Configuration Summary ===")
-    print(f"Model: {'Available' if check_model_availability() else 'Not Available'}")
-    print(f"Together API Key: {'Set' if check_together_key() else 'Not Set'}")
+    print("\n=== 설정 요약 ===")
+    print(f"모델: {'사용 가능' if check_model_availability() else '사용 불가'}")
+    print(f"Together API 키: {'설정됨' if check_together_key() else '설정 안 됨'}")
     print(
-        f"TOKENIZERS_PARALLELISM: {'Set' if check_tokenizers_parallelism() else 'Not Set'}"
+        f"TOKENIZERS_PARALLELISM: {'설정됨' if check_tokenizers_parallelism() else '설정 안 됨'}"
     )
 
-    print("\nConfiguration complete!")
+    print("\n설정이 완료되었습니다!")
     print(
-        "You can run 'llamafirewall configure' again at any time to update your configuration."
+        "언제든지 'llamafirewall configure'를 다시 실행하여 설정을 업데이트할 수 있습니다."
     )
 
 

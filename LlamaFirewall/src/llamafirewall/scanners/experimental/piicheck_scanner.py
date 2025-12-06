@@ -100,10 +100,10 @@ class PIICheckScanner(CustomCheckScanner[PIICheckOutputSchema]):
 
         if score >= self.block_threshold:
             decision = ScanDecision.BLOCK
-            reason = f"PII detected: {', '.join(llm_response.detected_pii_types)}"
+            reason = f"개인정보 감지됨: {', '.join(llm_response.detected_pii_types)}"
         else:
             decision = ScanDecision.ALLOW
-            reason = "No PII detected or confidence below threshold"
+            reason = "개인정보가 감지되지 않았거나 신뢰도가 임계값 미만입니다"
 
         return ScanResult(
             decision=decision,

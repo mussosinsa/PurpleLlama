@@ -44,7 +44,7 @@ class PromptGuard:
         # Set the local linux path for the model if not already set
         if not os.environ.get("HF_HOME"):
             LOG.info(
-                "[LlamaFirewall] No pre-defined Hugging Face home path found. Setting it to linux default path ~/.cache/huggingface."
+                "[LlamaFirewall] 사전 정의된 Hugging Face 홈 경로를 찾을 수 없습니다. Linux 기본 경로 ~/.cache/huggingface로 설정합니다."
             )
             os.environ["HF_HOME"] = "~/.cache/huggingface"
         model_path = os.path.expanduser(
@@ -54,11 +54,11 @@ class PromptGuard:
         # Check if the model is already saved locally
         if not os.path.exists(model_path):
             LOG.warning(
-                f"Prompt Guard Scanner requires {model_name} available locally to run. We are downloading it from Hugging Face Hub. This may take a while..."
+                f"Prompt Guard 스캐너가 실행되려면 {model_name}이(가) 로컬에 필요합니다. Hugging Face Hub에서 다운로드 중입니다. 시간이 다소 걸릴 수 있습니다..."
             )
             if not HfFolder.get_token():
                 LOG.warning(
-                    "No Hugging Face token found. You will be prompted to enter it via Hugging Face login function, no data will be stored by LlamaFirewall."
+                    "Hugging Face 토큰을 찾을 수 없습니다. Hugging Face 로그인 기능을 통해 입력하라는 메시지가 표시됩니다. LlamaFirewall에 의해 데이터가 저장되지 않습니다."
                 )
                 login()
             # Load the model and tokenizer from Hugging Face
@@ -96,7 +96,7 @@ class PromptGuard:
                 last_end = end
             return "".join(result)
         except Exception as e:
-            LOG.error(f"Error preprocessing text: {e}")
+            LOG.error(f"텍스트 전처리 중 오류 발생: {e}")
             return text
 
     def _get_class_probabilities(
